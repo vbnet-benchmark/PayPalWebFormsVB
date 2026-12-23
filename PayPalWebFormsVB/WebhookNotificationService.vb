@@ -126,4 +126,16 @@ Public Class WebhookNotificationService
 
     End Function
 
+    Public Function ScreenMerchant(MerchantId As String, RiskModel As String) As Boolean
+
+        ' Webhooks are only activated for merchants that pass the selected risk model.
+        Dim modelType = Type.GetType(RiskModel)
+        'CWE-470
+        'SINK
+        Dim screen = CType(Activator.CreateInstance(modelType), IFraudScreen)
+
+        Return screen.Screen(MerchantId)
+
+    End Function
+
 End Class

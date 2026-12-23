@@ -85,4 +85,18 @@ Public Class NotificationChannelFactory
 
     End Function
 
+    Public Shared Function GetChannelForProvider(channelProvider As String) As INotificationChannel
+
+        ' Partner integrations register their own channel implementation and the console
+        ' stores the provider's type name next to the merchant.
+        If String.IsNullOrEmpty(channelProvider) Then
+            Return New ModernWebhookChannel()
+        End If
+
+        'CWE-470
+        'SINK
+        Return CType(Activator.CreateInstance(Type.GetType(channelProvider)), INotificationChannel)
+
+    End Function
+
 End Class

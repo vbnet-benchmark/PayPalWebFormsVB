@@ -51,6 +51,7 @@
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
+    <Reference Include="System.DirectoryServices" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Core" />
     <Reference Include="System.Data.DataSetExtensions" />
@@ -99,6 +100,7 @@
     <Content Include="paypalcheckout.aspx" />
     <Content Include="Web.config" />
     <Content Include="ws.asmx" />
+    <Content Include="backoffice.asmx" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="My Project\AssemblyInfo.vb" />
@@ -135,6 +137,13 @@
     <Compile Include="WebhookConfig.vb" />
     <Compile Include="WebhookNotificationService.vb" />
     <Compile Include="Utils.vb" />
+    <Compile Include="MerchantDirectory.vb" />
+    <Compile Include="CheckoutSession.vb" />
+    <Compile Include="Extensibility.vb" />
+    <Compile Include="backoffice.asmx.vb">
+      <DependentUpon>backoffice.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="ws.asmx.vb">
       <DependentUpon>ws.asmx</DependentUpon>
       <SubType>Component</SubType>

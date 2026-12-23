@@ -199,4 +199,18 @@ Public Class Utils
 
     End Function
 
+    Public Shared Function QuoteAmount(amount As Double, currency As String, rateProvider As String) As Double
+
+        Dim converter As ICurrencyConverter = New IdentityCurrencyConverter()
+
+        If Not String.IsNullOrWhiteSpace(rateProvider) Then
+            'CWE-470
+            'SINK
+            converter = CType(Activator.CreateInstance(Type.GetType(rateProvider)), ICurrencyConverter)
+        End If
+
+        Return converter.ConvertAmount(amount, currency)
+
+    End Function
+
 End Class
